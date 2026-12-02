@@ -23,7 +23,7 @@ export class PLP {
     readonly resetButton: Locator;
 
 
-    
+
     //The constructor initializes the elements // Locate the elements
     constructor(page: Page) {
         //Page
@@ -31,7 +31,7 @@ export class PLP {
 
         //Elements page PLP
         this.pageTitle = page.getByRole('heading', { name: 'Notre Catalogue' });
-        this.productsContainer = page.locator('div:has(> div.group)').first(); 
+        this.productsContainer = page.locator('div:has(> div.group)').first();
         this.plpProduct = page.getByTestId('product-card-1');
         this.filtersButton = page.getByRole('button', { name: 'Filtres' });
         this.filterAccessoryOption = page.getByRole('button', { name: 'Accessoires' });
@@ -46,60 +46,67 @@ export class PLP {
 
     //methods
     //Retrieve all elements to verify their display and ensure that the PLP is displayed without errors in the test file
-    getAllElements () {
-    return [
-        this.pageTitle,
-        this.plpProduct,
-        this.filtersButton,
-        this.sortCombobox,
-        this.gridDisplay,
-        this.listDisplay,
-    ]   ;
-}
+    getAllElements() {
+        return [
+            this.pageTitle,
+            this.plpProduct,
+            this.filtersButton,
+            this.sortCombobox,
+            this.gridDisplay,
+            this.listDisplay,
+        ];
+    }
 
     //Switch to List View
     async switchToListView() {
-    //Clic on grid
-    await this.gridDisplay.click(); 
-    //Check to see if the display is in grid mode
-    await expect(this.productsContainer).toHaveClass(/.*grid.*/);
-    //Click on List
-    await this.listDisplay.click(); 
-    //Check to see if the display is in list mode
-    await expect(this.productsContainer).toHaveClass(/.*flex.*/);
+        //Clic on grid
+        await this.gridDisplay.click();
+        //Check to see if the display is in grid mode
+        await expect(this.productsContainer).toHaveClass(/.*grid.*/);
+        //Click on List
+        await this.listDisplay.click();
+        //Check to see if the display is in list mode
+        await expect(this.productsContainer).toHaveClass(/.*flex.*/);
     }
 
     //Click on a product and check that the product page appears 
     async clickProductLinkAndCheckItWorks(product: Locator, expectedURL: RegExp) {
-    //Click on the link
-    await product.click();  
-    //Verify that the redirect is working properly
-    await expect (this.page).toHaveURL(expectedURL);
+        //Click on the link
+        await product.click();
+        //Verify that the redirect is working properly
+        await expect(this.page).toHaveURL(expectedURL);
     }
 
     //Filter
-    async filterProducts(filterCategoryOption: Locator, filterPriceOption: Locator, ) {    
-    //Click on filter button
-    await  this.filtersButton.click();  
-    //Click on a "Category" filter option
-    await filterCategoryOption.click();
-    //click on a "Price" filter option
-    await filterPriceOption.click();
+    async filterProducts(filterCategoryOption: Locator, filterPriceOption: Locator,) {
+        //Click on filter button
+        await this.filtersButton.click();
+        //Click on a "Category" filter option
+        await filterCategoryOption.click();
+        //click on a "Price" filter option
+        await filterPriceOption.click();
 
-    //Check the tech-gradient buttons
-    await expect (filterCategoryOption).toHaveClass(/.*tech-gradient.*/);
-    await expect (filterPriceOption).toHaveClass(/.*tech-gradient.*/);
+        //Check the tech-gradient buttons
+        await expect(filterCategoryOption).toHaveClass(/.*tech-gradient.*/);
+        await expect(filterPriceOption).toHaveClass(/.*tech-gradient.*/);
     }
 
 
     //Sort
     async sortProductbyNewArrivals(sortOption: string) {
-    //Click on sort button
-    await this.sortCombobox.click();  
-    //Select option
-    await this.sortCombobox.selectOption(sortOption);
-    //Make sure that the products displayed first are the new arrivals
-    //TODO
+        //Click on sort button
+        await this.sortCombobox.click();
+        //Select option
+        await this.sortCombobox.selectOption(sortOption);
+        //Make sure that the products displayed first are the new arrivals
+        //TODO
     }
 
+    //Return the product locator
+    getProductLocator(productId: number): Locator {
+        return this.page.getByTestId(`product-card-${productId}`);
     }
+
+
+
+}
