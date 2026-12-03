@@ -5,6 +5,10 @@
 */
 
 import { test, expect } from '../fixture';
+import products from '../../tests/data/products.json'; //import products data from the JSON file
+
+const selectedProduct = products.products[0]; // Select the first product from the products data
+
 
 test.beforeEach(async ({ page, browsing, plpPage }) => {
   // Navigate to base URL then to the PLP via header so each test starts on the products page
@@ -33,7 +37,7 @@ test('PLP smoke: basic checks (access, load, sections)', async ({ page, plpPage 
   await test.step('Step 2 — Sections are present', async () => {
     await expect(plpPage.filtersButton).toBeVisible();
     await expect(plpPage.sortCombobox).toBeVisible();
-    await expect(plpPage.plpProduct).toBeVisible();
+    await expect(plpPage.getProductLocator(selectedProduct.id)).toBeVisible();
   });
 
 });
@@ -48,7 +52,7 @@ test('PLP view toggle: grid <-> list', async ({ plpPage }) => {
 });
 
 test('PLP links: product navigation', async ({ page, plpPage, pdpPage }) => {
-  await plpPage.clickProductLinkAndCheckItWorks(plpPage.plpProduct, /product|products/i);
+  await plpPage.clickProductLinkAndCheckItWorks(plpPage.getProductLocator(selectedProduct.id), new RegExp(`.*/product/${selectedProduct.id}`));
   // basic sanity: product detail page should have a non-empty title
   const title = await page.title();
   expect(title.length).toBeGreaterThan(0);
