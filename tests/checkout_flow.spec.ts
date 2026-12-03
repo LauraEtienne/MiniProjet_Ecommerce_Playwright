@@ -30,15 +30,13 @@ test('The user places an order successfully', async ({ page, browsing, authentic
         });
 
 
-
     await test.step('The user goes to the PDP and adds the product to the shopping cart', async () => {
         //User clicks on a product card
-        await plpPage.clickProductLinkAndCheckItWorks(plpPage.plpProduct,/.*\/product\/1/)//product in regex format
+        await plpPage.clickProductLinkAndCheckItWorks(plpPage.getProductLocator(selectedProduct.id), new RegExp(`.*/product/${selectedProduct.id}`));
         //user adds product to the cart
         await pdpPage.addToCartButton.click();
 
         });
-
 
 
     await test.step('The user goes to the cart and check that the product is displayed', async () => {
