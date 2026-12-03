@@ -13,6 +13,10 @@
 */
 
 import { test, expect } from '../fixture';
+import products from '../../tests/data/products.json'; //import products data from the JSON file
+
+const selectedProduct = products.products[0]; // Select the first product from the products data
+
 
 test.describe('PDP - access from the PLP', () => {
   test.beforeEach(async ({ page, browsing, plpPage }) => {
@@ -29,12 +33,12 @@ test.describe('PDP - access from the PLP', () => {
 
     // 0- Reach the product page from the PLP
     await test.step('Step 0 — Reach the PDP from the PLP', async () => {
-      await expect(plpPage.plpProduct).toBeVisible();
+      await expect(plpPage.getProductLocator(selectedProduct.id)).toBeVisible();
       // Capture the product name shown on the PLP card, to check we land on the right product
-      const expectedName = (await plpPage.plpProduct.getByRole('heading', { level: 3 }).textContent())?.trim();
+      const expectedName = (await (plpPage.getProductLocator(selectedProduct.id)).getByRole('heading', { level: 3 }).textContent())?.trim();
       expect(expectedName, 'PLP card should expose a product name').toBeTruthy();
 
-      await plpPage.clickProductLinkAndCheckItWorks(plpPage.plpProduct, /\/product\/\d+/);
+      await plpPage.clickProductLinkAndCheckItWorks(plpPage.getProductLocator(selectedProduct.id), new RegExp(`.*/product/${selectedProduct.id}`));
 
       // We left the PLP and landed on the matching PDP
       await expect(plpPage.pageTitle).toBeHidden();
