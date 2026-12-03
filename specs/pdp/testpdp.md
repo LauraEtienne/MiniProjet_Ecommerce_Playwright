@@ -19,31 +19,31 @@ that every expected section and product information is displayed.
 
 ## Fixtures & Page Objects involved
 
-| Fixture / POM | Element | Locator (POM source) | Use in the scenario |
-|---|---|---|---|
-| `browsing` | `produitsHeader` | `getByTestId('nav-link-products')` | Go to the PLP from the header |
-| `plpPage` | `pageTitle` | `getByRole('heading', { name: 'Notre Catalogue' })` | Confirm the PLP is loaded |
-| `plpPage` | `plpProduct` | `getByTestId('product-card-1')` | Product clicked to open the PDP |
-| `plpPage` | `clickProductLinkAndCheckItWorks(product, expectedURL)` | — | Product click + URL assertion |
-| `pdpPage` | `productPanel` | `main` `.grid` filtered by the level-1 heading | Scope for every product-info locator |
-| `pdpPage` | `image` | `productPanel.getByRole('img').first()` | Product image (1-2) |
-| `pdpPage` | `productCategory` | `productPanel.locator('p.text-primary.uppercase')` | Category (1-2) |
-| `pdpPage` | `productTitle` | `getByRole('heading', { level: 1 })` | Product name (1-2) |
-| `pdpPage` | `productReviews` | `productPanel.getByText(/\(\d[\d\s]*avis\)/)` | Rating / reviews summary (1-2) |
-| `pdpPage` | `productPrice` | `productPanel.locator('span.text-4xl.font-bold')` | Price (1-2) |
-| `pdpPage` | `productDescription` | `productPanel.locator('p.text-muted-foreground.mb-8')` | Description (1-2) |
-| `pdpPage` | `productFeatures` | `getByRole('heading', { name: 'Caractéristiques' })` | Features (1-2) |
-| `pdpPage` | `productStock` | `productPanel.getByText(/en stock\|rupture de stock\|.../i)` | Stock status (1-2) |
-| `pdpPage` | `addToCartButton` | `getByTestId('product-detail-add-to-cart')` | CTA (1-2) |
-| `pdpPage` | `whishListButton` | `getByTestId('product-detail-wishlist-button')` | Wishlist / favourite (1-2) |
-| `pdpPage` | `shareProductButton` | `getByTestId('product-detail-share-button')` | Share (1-2) |
-| `pdpPage` | `productServices` | `productPanel.getByText('Livraison gratuite')` | Reassurance block |
-| `pdpPage` | `reviewsSection` | `getByRole('heading', { name: 'Avis clients', level: 2 })` | "Avis clients" section (1-1) |
-| `pdpPage` | `similarProductsSection` | `getByRole('heading', { name: 'Produits similaires', level: 2 })` | "Produits similaires" section (1-1) |
-| `pdpPage` | `getProductInfoElements()` | — | The 11 product-info items (1-2) |
-| `pdpPage` | `getSectionElements()` | — | The 2 sections (1-1) |
-| `pdpPage` | `getAllElements()` | — | Full visibility loop (1) |
-| `pdpPage` | `backToCatalogLink` | `getByTestId('product-detail-back-link')` | (optional) back to PLP |
+| Fixture / POM | Element                                                   | Locator (POM source)                                                | Use in the scenario                  |
+| ------------- | --------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------ |
+| `browsing`  | `produitsHeader`                                        | `getByTestId('nav-link-products')`                                | Go to the PLP from the header        |
+| `plpPage`   | `pageTitle`                                             | `getByRole('heading', { name: 'Notre Catalogue' })`               | Confirm the PLP is loaded            |
+| `plpPage`   | `clickProductLinkAndCheckItWorks(product, expectedURL)` | —                                                                  | Product click + URL assertion        |
+| `pdpPage`   | `productPanel`                                          | `main` `.grid` filtered by the level-1 heading                  | Scope for every product-info locator |
+| `pdpPage`   | `image`                                                 | `productPanel.getByRole('img').first()`                           | Product image (1-2)                  |
+| `pdpPage`   | `productCategory`                                       | `productPanel.locator('p.text-primary.uppercase')`                | Category (1-2)                       |
+| `pdpPage`   | `productTitle`                                          | `getByRole('heading', { level: 1 })`                              | Product name (1-2)                   |
+| `pdpPage`   | `productReviews`                                        | `productPanel.getByText(/\(\d[\d\s]*avis\)/)`                     | Rating / reviews summary (1-2)       |
+| `pdpPage`   | `productPrice`                                          | `productPanel.locator('span.text-4xl.font-bold')`                 | Price (1-2)                          |
+| `pdpPage`   | `productDescription`                                    | `productPanel.locator('p.text-muted-foreground.mb-8')`            | Description (1-2)                    |
+| `pdpPage`   | `productFeatures`                                       | `getByRole('heading', { name: 'Caractéristiques' })`             | Features (1-2)                       |
+| `pdpPage`   | `productStock`                                          | `productPanel.getByText(/en stock\|rupture de stock\|.../i)`        | Stock status (1-2)                   |
+| `pdpPage`   | `addToCartButton`                                       | `getByTestId('product-detail-add-to-cart')`                       | CTA (1-2)                            |
+| `pdpPage`   | `whishListButton`                                       | `getByTestId('product-detail-wishlist-button')`                   | Wishlist / favourite (1-2)           |
+| `pdpPage`   | `shareProductButton`                                    | `getByTestId('product-detail-share-button')`                      | Share (1-2)                          |
+| `pdpPage`   | `productServices`                                       | `productPanel.getByText('Livraison gratuite')`                    | Reassurance block                    |
+| `pdpPage`   | `reviewsSection`                                        | `getByRole('heading', { name: 'Avis clients', level: 2 })`        | "Avis clients" section (1-1)         |
+| `pdpPage`   | `similarProductsSection`                                | `getByRole('heading', { name: 'Produits similaires', level: 2 })` | "Produits similaires" section (1-1)  |
+| `pdpPage`   | `getProductInfoElements()`                              | —                                                                  | The 11 product-info items (1-2)      |
+| `pdpPage`   | `getSectionElements()`                                  | —                                                                  | The 2 sections (1-1)                 |
+| `pdpPage`   | `getAllElements()`                                      | —                                                                  | Full visibility loop (1)             |
+| `pdpPage`   | `backToCatalogLink`                                     | `getByTestId('product-detail-back-link')`                         | (optional) back to PLP               |
+| `plpPage`   | `getProductLocator(productId)`                          | `getByTestId(`product-card-${productId}`)`                      | Product card clicked to open the PDP |
 
 ## Scope
 
@@ -79,10 +79,12 @@ that every expected section and product information is displayed.
 ### Step 0 — Reach the product page from the PLP
 
 - **Action**:
-  - `await expect(plpPage.plpProduct).toBeVisible()`
-  - Read the product name from the PLP card (`plpProduct` level-3 heading).
-  - `await plpPage.clickProductLinkAndCheckItWorks(plpPage.plpProduct, /\/product\/\d+/)`
+
+  - `await expect(plpPage.getProductLocator(selectedProduct.id)).toBeVisible();`
+  - Read the product name from the PLP card (`plpPage.getProductLocator(selectedProduct.id)` level-3 heading).
+  - ``await plpPage.clickProductLinkAndCheckItWorks(plpPage.getProductLocator(selectedProduct.id), new RegExp(`.*/product/${selectedProduct.id}`));``
 - **Expected result**:
+
   - The URL matches a product page (`/product/<id>`).
   - The PLP title (`plpPage.pageTitle`) is no longer visible.
   - `pdpPage.productTitle` has the exact name read from the PLP card (landed on
@@ -110,19 +112,19 @@ that every expected section and product information is displayed.
 
 Assert `toBeVisible()` for each product information item, then a content check:
 
-| # | Information | POM element | Content check |
-|---|---|---|---|
-| 1 | Image | `pdpPage.image` | visible |
-| 2 | Category | `pdpPage.productCategory` | not empty |
-| 3 | Name | `pdpPage.productTitle` | visible |
-| 4 | Reviews (rating / summary) | `pdpPage.productReviews` | contains `/\d+\s*avis/` |
-| 5 | Price | `pdpPage.productPrice` | contains `/\d+([.,]\d{2})?\s*€/` |
-| 6 | Description | `pdpPage.productDescription` | not empty |
-| 7 | Features | `pdpPage.productFeatures` | `pdpPage.featureItems` count > 0 |
-| 8 | Stock status | `pdpPage.productStock` | contains a known status text |
-| 9 | CTA (add to cart) | `pdpPage.addToCartButton` | `toBeEnabled()` (entry product is in stock) |
-| 10 | Favourite | `pdpPage.whishListButton` | `toBeEnabled()` |
-| 11 | Share | `pdpPage.shareProductButton` | `toBeEnabled()` |
+| #  | Information                | POM element                    | Content check                                 |
+| -- | -------------------------- | ------------------------------ | --------------------------------------------- |
+| 1  | Image                      | `pdpPage.image`              | visible                                       |
+| 2  | Category                   | `pdpPage.productCategory`    | not empty                                     |
+| 3  | Name                       | `pdpPage.productTitle`       | visible                                       |
+| 4  | Reviews (rating / summary) | `pdpPage.productReviews`     | contains `/\d+\s*avis/`                     |
+| 5  | Price                      | `pdpPage.productPrice`       | contains `/\d+([.,]\d{2})?\s*€/`           |
+| 6  | Description                | `pdpPage.productDescription` | not empty                                     |
+| 7  | Features                   | `pdpPage.productFeatures`    | `pdpPage.featureItems` count > 0            |
+| 8  | Stock status               | `pdpPage.productStock`       | contains a known status text                  |
+| 9  | CTA (add to cart)          | `pdpPage.addToCartButton`    | `toBeEnabled()` (entry product is in stock) |
+| 10 | Favourite                  | `pdpPage.whishListButton`    | `toBeEnabled()`                             |
+| 11 | Share                      | `pdpPage.shareProductButton` | `toBeEnabled()`                             |
 
 - Also assert `pdpPage.productServices` (reassurance block) is visible.
 - **Expected result**: all 11 items are visible and carry sensible content.
