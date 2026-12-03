@@ -9,7 +9,6 @@ export class PLP {
     //Elements page PLP
     readonly pageTitle: Locator;
     readonly productsContainer: Locator;
-    readonly plpProduct: Locator;
     readonly filtersButton: Locator;
     //List of category-based filter options
     readonly filterAccessoryOption: Locator;
@@ -32,7 +31,6 @@ export class PLP {
         //Elements page PLP
         this.pageTitle = page.getByRole('heading', { name: 'Notre Catalogue' });
         this.productsContainer = page.locator('div:has(> div.group)').first();
-        this.plpProduct = page.getByTestId('product-card-1');
         this.filtersButton = page.getByRole('button', { name: 'Filtres' });
         this.filterAccessoryOption = page.getByRole('button', { name: 'Accessoires' });
         this.filterOptionPriceUnder100 = page.getByRole('button', { name: 'Moins de 100€' });
@@ -49,7 +47,6 @@ export class PLP {
     getAllElements() {
         return [
             this.pageTitle,
-            this.plpProduct,
             this.filtersButton,
             this.sortCombobox,
             this.gridDisplay,
