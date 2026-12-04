@@ -24,6 +24,7 @@ export class Browsing {
     readonly searchHeader: Locator;
     readonly cartHeader: Locator;
     readonly loginHeader: Locator;
+    readonly cartCount: Locator; // For the cart count
     //Displayed if the user is authenticated:
     readonly accountLink: Locator;
     readonly logoutButton: Locator;
@@ -51,6 +52,7 @@ export class Browsing {
         this.searchHeader = page.getByTestId('search-button');
         this.cartHeader = page.getByTestId('cart-button');
         this.loginHeader = page.getByTestId('login-button'); // For the "Log out" status
+        this.cartCount = page.getByTestId('cart-count'); // For the cart count
         //Displayed if the user is authenticated:
         this.accountLink = page.getByTestId('account-link'); // The link within the menu
         this.logoutButton = page.getByTestId('logout-button');
