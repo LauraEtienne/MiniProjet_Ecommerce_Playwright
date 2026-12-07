@@ -7,13 +7,13 @@ This is a **learning project** (3 months of training, coming from manual testing
 
 ## Covered scenarios
 
-| Area               | Scenarios                                                                                    |
-| ------------------ | -------------------------------------------------------------------------------------------- |
-| Authentication     | Successful login; error messages for missing email, missing password and invalid credentials |
-| Registration       | New account creation with generated data (Faker), account data check                         |
-| Checkout           | Full order flow (E2E)                                                                        |
-| PLP (product list) | Smoke checks, grid/list toggle, product navigation                                           |
-| PDP (product page) | Page display from the PLP, all sections and information                                      |
+| Area               | Scenarios                                                                                                                                                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentication     | Successful login; error messages for missing email, missing password and invalid credentials                                                                                                                                                                                     |
+| Registration       | New account creation with generated data (Faker), account data check                                                                                                                                                                                                             |
+| Checkout           | checkout_flow.spec.ts: Nominal E2E ;<br /> checkout-negative.spec.ts: <br />Negative tests: empty form, empty fields ; Limit tests: special characters<br /><br />Negative tests: invalid postal code, invalid card number ; Limit tests: spaces , more than 255 characters  |
+| PLP (product list) | Smoke checks, grid/list toggle, product navigation                                                                                                                                                                                                                               |
+| PDP (product page) | Page display from the PLP, all sections and information                                                                                                                                                                                                                          |
 
 ## Tech and practices
 
@@ -71,7 +71,13 @@ This project is a work in progress.
 **Planned improvements:**
 
 - Reorganize test folders and files (Draft PR13 in progress)
-- Negative and edge cases on the checkout (empty fields, invalid card)
 - Filters and sorting tests (currently disabled, to be rewritten with strict assertions)
 - Isolated test data per run instead of shared accounts
 - API, accessibility and mobile coverage
+
+**Known application gaps:**
+
+* No control on invalid postal code (abc)
+* No control on invalid card number (000)
+* No control on spaces submitted in firstname field
+* No control on submission of more than 255 characters in firstname field
