@@ -175,3 +175,55 @@ test('The user submits an empty delivery form', async ({ cartPage, checkoutPage 
         }
          }); // end test
     } // end boucle
+
+    test('The user submits an invalid postal code', async ({ cartPage, checkoutPage }) => {
+    test.fixme(true,'Controls on postal code format are not implemented on the test website');
+
+    await test.step('The user goes to checkout, submit the form with invalid postal code', async () => {
+        //User clicks on the "Passer au Paiement" button
+        await cartPage.checkoutButton.click();
+        //Checkout must be displayed 
+        await expect(checkoutPage.deliveryTitle).toBeVisible();
+        //additional explicit wait to avoid flakiness
+        await expect(checkoutPage.firstnameEdit).toBeVisible();
+        //wait for values before removing them
+        await expect(checkoutPage.firstnameEdit).not.toHaveValue("");
+        //User submit delivery data
+        await checkoutPage.submitDeliveryData(users.authentifiCheckout.firstName,users.authentifiCheckout.lastName, users.authentifiCheckout.email, users.authentifiCheckout.phone,users.authentifiCheckout.address,users.authentifiCheckout.city,"abc");
+        //expect focus to be on the postal code after submitting incorrect postal code format
+        await expect(checkoutPage.postalCodeEdit).toBeFocused();
+        //User does not see the card number field after submitting incorrect postal code format
+        await expect(checkoutPage.cardNumberEdit).not.toBeVisible();
+              });
+
+   });
+
+   test('The user submits an invalid payment card number', async ({ cartPage, checkoutPage }) => {
+   test.fixme(true,'Controls on payment card number format are not implemented on the test website');
+
+    await test.step('The user goes to checkout, submits delivery data', async () => {
+        //User clicks on the "Passer au Paiement" button
+        await cartPage.checkoutButton.click();
+        //Checkout must be displayed 
+        await expect(checkoutPage.deliveryTitle).toBeVisible();
+        //additional explicit wait to avoid flakiness
+        await expect(checkoutPage.firstnameEdit).toBeVisible();
+        //wait for values before removing them
+        await expect(checkoutPage.firstnameEdit).not.toHaveValue("");
+        //User submit delivery data
+        await checkoutPage.submitDeliveryData(users.authentifiCheckout.firstName,users.authentifiCheckout.lastName, users.authentifiCheckout.email, users.authentifiCheckout.phone,users.authentifiCheckout.address,users.authentifiCheckout.city,users.authentifiCheckout.postalCode);
+        //additional explicit wait to avoid flakiness
+        await expect(checkoutPage.cardNumberEdit).toBeVisible();
+              });
+
+
+    await test.step('The user submits invalid payment card number', async () => {
+        //User submit empty payment
+        await checkoutPage.submitPaymentData("000",users.authentifiCheckout.cardName, users.authentifiCheckout.expirationDate, users.authentifiCheckout.CVV);
+        //expect focus to be on the first cardnumber field after submitting empty payment data
+        await expect(checkoutPage.cardNumberEdit).toBeFocused();
+        //User does not see the success message
+        await expect(checkoutPage.successMessage).not.toBeVisible();
+        });
+
+    });
