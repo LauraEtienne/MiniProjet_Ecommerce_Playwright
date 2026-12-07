@@ -116,7 +116,7 @@ test('The user submits an empty delivery form', async ({ cartPage, checkoutPage 
 
     
     for (const element of cases) {
-    //on déroule les étapes communes
+    //common steps
     test(`The user goes to checkout, empty ${element.name} and submits the form`, async ({ cartPage, checkoutPage }) => {
         //User clicks on the "Passer au Paiement" button
         await cartPage.checkoutButton.click();
@@ -140,4 +140,38 @@ test('The user submits an empty delivery form', async ({ cartPage, checkoutPage 
     } // end boucle
 
 
+    const limitCases = [
+        { name: 'firstname with spaces only-07', value: "     ", accepted:false },
+        { name: 'firstname with 255+ only-08', value: "a".repeat(256), accepted:false },
+        { name: 'firstname with characters accents-09', value: "Zoë O'Brien-Été", accepted:true },
+       
+    ] as const;
 
+ for (const element of limitCases) {
+    //common steps
+    test(`The user goes to checkout, update the ${element.name} and submits the form`, async ({ cartPage, checkoutPage }) => {
+        test.fixme(element.accepted===false, 'Controls are not implemented on the website');
+        //User clicks on the "Passer au Paiement" button
+        await cartPage.checkoutButton.click();
+        //Checkout must be displayed 
+        await expect(checkoutPage.deliveryTitle).toBeVisible();
+        //additional explicit wait to avoid flakiness
+        await expect(checkoutPage.firstnameEdit).toBeVisible();
+        //wait for values before removing them
+        await expect(checkoutPage.firstnameEdit).not.toHaveValue("");
+    
+        const data = { ...users.authentifiCheckout};       
+        //User submits delivery data with updated firstname field
+        await checkoutPage.submitDeliveryData(element.value, data.lastName, data.email, data.phone, data.address, data.city, data.postalCode);
+
+        if (!element.accepted) {
+        //expect focus to be on the empty field after submitting
+        await expect(checkoutPage.firstnameEdit).toBeFocused();
+        //User does not see the card number field after submitting empty delivery data
+        await expect(checkoutPage.cardNumberEdit).not.toBeVisible();
+        } else {
+            //expect the payment form to be displayed
+            await expect(checkoutPage.cardNumberEdit).toBeVisible();
+        }
+         }); // end test
+    } // end boucle
