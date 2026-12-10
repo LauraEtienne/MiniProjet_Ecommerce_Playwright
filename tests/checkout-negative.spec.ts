@@ -117,7 +117,13 @@ test('The user submits an empty delivery form', async ({ cartPage, checkoutPage 
     
     for (const element of cases) {
     //common steps
-    test(`The user goes to checkout, empty ${element.name} and submits the form`, async ({ cartPage, checkoutPage }) => {
+    test(`The user goes to checkout, empty ${element.name} and submits the form`, async ({ cartPage, checkoutPage, page}) => {
+        //add the listener in the beginning:
+        const responsePromise = page.waitForResponse(
+        response => response.url().includes('/profiles') && response.request().method() 
+        === 'GET'
+        );    
+                
         //User clicks on the "Passer au Paiement" button
         await cartPage.checkoutButton.click();
         //Checkout must be displayed 
@@ -125,6 +131,8 @@ test('The user submits an empty delivery form', async ({ cartPage, checkoutPage 
         //additional explicit wait to avoid flakiness
         await expect(checkoutPage.firstnameEdit).toBeVisible();
         //wait for values before removing them
+        //add response of the listener
+        await responsePromise;
         await expect(checkoutPage.firstnameEdit).not.toHaveValue("");
     
         const data = { ...users.authentifiCheckout, [element.field]: "" };       
