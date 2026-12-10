@@ -14,13 +14,15 @@ test('inscription', async ({ page, browsing, authenticationPage: authentificatio
       password: faker.internet.password({ length: 12 }),
     };
 
-
   //Go to the auth page from the header
   await browsing.loginHeader.click();
 
   //Click on the Sign Up Button
   await authentificationPage.signUpTab.click();
-  //Fill out and submit the registration form
+  //Fill out and submit the registration form with waitForresponse to ensure the name is updated in the profile after registration
+  const responsePromise = page.waitForResponse(
+  response => response.url().includes('profiles') && response.request().method() === 'PATCH'
+  );
   await authentificationPage.submitInscriptionForm(fakeUser.name, fakeUser.email, fakeUser.password, fakeUser.password);
   //Wait for redirection to the home page
   await page.waitForURL(process.env.URL!);  
@@ -28,6 +30,7 @@ test('inscription', async ({ page, browsing, authenticationPage: authentificatio
   await browsing.clickMyAccountAfterAuthentication();
   //Click on "Profile"
   await accountPage.profileTab.click();
+  await responsePromise;
   //Please wait for the data to load
   await expect (accountPage.personalDataTitle).toBeVisible();
 

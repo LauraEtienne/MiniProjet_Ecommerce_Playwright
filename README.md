@@ -64,9 +64,6 @@ npx playwright show-report     # HTML report
 
 This project is a work in progress.
 
-**Known issue:**
-
-- The registration test is occasionally flaky on the live demo site (account name not always displayed right after creation); it passes on retry in CI
 
 **Planned improvements:**
 
